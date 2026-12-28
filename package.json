@@ -1,0 +1,62 @@
+{
+  "name": "gestao-estoque-simples",
+  "version": "2.6.16",
+  "description": "Gestão local de loja: estoque, vendas, caixa, financeiro, documentos e impressos",
+  "author": "Gestão de Estoque Simples",
+  "main": "main.cjs",
+  "scripts": {
+    "start": "electron .",
+    "dist:win": "electron-builder --win dir --x64",
+    "dist:win:installer": "electron-builder --win nsis --x64"
+  },
+  "devDependencies": {
+    "electron": "^45.5.0",
+    "electron-builder": "^26.18.0"
+  },
+  "build": {
+    "appId": "br.com.gestaodaloja.app",
+    "productName": "Gestão de Estoque Simples",
+    "artifactName": "Gestao-de-Estoque-Simples-Windows-${arch}.${ext}",
+    "files": [
+      "index.html",
+      "main.cjs",
+      "preload.cjs",
+      "package.json"
+    ],
+    "directories": {
+      "output": "dist"
+    },
+    "win": {
+      "target": [
+        "dir"
+      ],
+      "icon": "assets/app.ico"
+    },
+    "nsis": {
+      "oneClick": false,
+      "perMachine": false,
+      "allowElevation": true,
+      "allowToChangeInstallationDirectory": true,
+      "createDesktopShortcut": true,
+      "createStartMenuShortcut": true,
+      "shortcutName": "Gestão de Estoque Simples",
+      "deleteAppDataOnUninstall": true,
+      "runAfterFinish": true,
+      "installerIcon": "assets/app.ico",
+      "uninstallerIcon": "assets/app.ico",
+      "installerHeaderIcon": "assets/app.ico"
+    },
+    "extraResources": [
+      {
+        "from": "assets/app.ico",
+        "to": "app.ico"
+      }
+    ]
+  },
+  "overrides": {
+    "minimatch": "11.0.1"
+  },
+  "dependencies": {
+    "docx": "^9.21.0"
+  }
+}

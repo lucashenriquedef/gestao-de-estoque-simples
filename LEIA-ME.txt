@@ -1,0 +1,28 @@
+GESTÃO DE ESTOQUE SIMPLES | Versão 2.6.12
+Aplicativo desktop para Windows 10/11 — extraível, sem instalador
+
+PRIMEIRA ABERTURA
+Ao iniciar pela primeira vez, a apresentação mostra as áreas do aplicativo. Depois de selecionar “Começar”, informe o nome da loja e escolha “Entrar no aplicativo”. O nome passa a aparecer no painel, cabeçalhos e impressos e pode ser alterado em Configurações > Dados da loja. Nas próximas aberturas, o aplicativo entra diretamente nos dados locais salvos. Não há cadastro, senha, login nem códigos de recuperação.
+
+PRINCIPAIS RECURSOS
+Estoque com cadastro de produtos, SKU, categorias, alertas de saldo baixo e histórico de movimentações; carrinho para vendas com múltiplos produtos, baixa de estoque, orçamentos e comprovante individual não fiscal; cadastro de clientes, fiado e recebimentos; controle de caixa e lançamentos financeiros; documentos e notas fiscais com anexos; dashboards, relatórios, gráficos, impressão/PDF; pesquisa global, notificações, atalhos de teclado, tema claro/escuro, idiomas, fontes, ajuda, termos e privacidade fixos.
+
+Ao abrir o aplicativo, uma animação curta e uma frase de boas-vindas aparecem antes da apresentação inicial ou dos dados salvos. No Financeiro, boletim, resumo executivo, gráfico por categoria, orçamento e comprovante de repasse geram documentos próprios, com informações correspondentes a cada tipo.
+
+Os dados e anexos são locais ao perfil do Windows e não são sincronizados nem enviados automaticamente pela internet. O aplicativo não possui autenticação; qualquer pessoa que tenha acesso ao mesmo perfil Windows poderá abrir os dados da loja. Proteja a sessão do Windows e mantenha backups. No Windows, dados e anexos usam a proteção DPAPI do Electron vinculada ao usuário do Windows. Isso não impede cópia ou exclusão dos arquivos, nem protege contra aplicativos executados pela mesma conta ou administradores. O backup exportado .gesbackup contém dados da loja e anexos e não é criptografado; guarde-o em local seguro.
+
+BACKUP E APAGAMENTO
+Em Configurações > Dados e backup, crie um backup integral antes de atualizações ou mudanças de computador. Restaurar substitui os dados atuais da loja e seus anexos. O botão “Apagar todos os dados deste aplicativo” remove os registros e anexos deste app; após recarregar, a apresentação e o pedido do nome da loja voltam a aparecer. A desinstalação pelo instalador Inno remove os dados locais conhecidos do aplicativo; exporte um backup antes.
+
+COMO EXTRAIR E EXECUTAR
+1. Extraia o arquivo Gestao-de-Estoque-Simples-Windows-x64-Extraivel-2.6.12.zip.
+2. Mantenha toda a pasta win-unpacked e seu conteúdo juntos.
+3. Abra “Gestão de Estoque Simples.exe” dentro da pasta win-unpacked. Não mova o .exe isoladamente.
+
+INSTALAÇÃO CONVENCIONAL COM INNO SETUP
+Para usar o Inno Setup a partir da distribuição portátil, extraia o ZIP completo. Abra Instalador-Gestao-de-Estoque-Simples-2.6.12.iss, que fica ao lado da pasta win-unpacked, e compile. O instalador será criado na pasta Output. No projeto-fonte, compile Instalador-Gestao-de-Estoque-Simples.iss ou execute GERAR-INSTALADOR-WINDOWS.bat.
+
+COMPILAR A PARTIR DO PROJETO (OPCIONAL)
+Instale Node.js LTS no Windows, extraia o arquivo do projeto-fonte e execute GERAR-EXE-WINDOWS.bat para montar a distribuição portátil. Para criar o instalador Inno, execute GERAR-INSTALADOR-WINDOWS.bat ou compile o .iss no Inno Setup. O aplicativo é construído para Windows x64 com Electron 45.
+
+O Financeiro é gerencial e local; o aplicativo não é um sistema fiscal, bancário ou de contabilidade oficial. Confirme obrigações legais e fiscais com profissional habilitado. Os impressos não são documentos fiscais.
