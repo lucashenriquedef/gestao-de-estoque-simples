@@ -2,7 +2,7 @@
   <img src="icon-256px.png" alt="Logotipo do Gestão de Estoque Simples" width="112">
   <h1>Gestão de Estoque Simples</h1>
   <p>Controle local de estoque, vendas, caixa e financeiro para Windows.</p>
-  <p><strong>Versão atual do código: 2.6.20</strong></p>
+  <p><strong>Versão atual do código: 2.6.21</strong></p>
   <p><a href="https://github.com/lucashenriquedef/gestao-de-estoque-simples">Repositório oficial no GitHub</a></p>
   <p>Projeto criado por <strong>Lucas Henrique de Freitas Frota</strong></p>
 </div>
@@ -53,10 +53,10 @@ Também é possível usar `GERAR-EXE-WINDOWS.bat` no Windows. O ZIP portátil n�
 ## Gerar o instalador
 
 1. Gere primeiro a pasta `dist/win-unpacked` com o comando acima.
-2. Abra `Instalador-Gestao-de-Estoque-Simples-2.6.20.iss` no Inno Setup.
+2. Abra `Instalador-Gestao-de-Estoque-Simples-2.6.21.iss` no Inno Setup.
 3. Compile o script no Inno Setup para obter o instalador.
 
-O script Inno Setup 2.6.20 é fornecido como fonte e precisa ser compilado no Windows com o Inno Setup instalado.
+O script Inno Setup 2.6.21 é fornecido como fonte e precisa ser compilado no Windows com o Inno Setup instalado.
 
 ## Estrutura principal
 
@@ -87,7 +87,7 @@ O código inclui o endereço de contato de suporte exibido pela própria aplica�
 
 ## Testes e validação
 
-Smoke tests executados em Electron 45.5.0/Xvfb, tanto no código quanto no `app.asar` gerado para Windows x64: Novo produto abriu o formulário; Imprimir estoque chamou o fluxo de impressão; CSV foi encaminhado como `estoque.csv`; logo e modo recolhido passaram; PNG 256×256 exibiu corretamente; PDF de duas páginas rendeu duas páginas e dois canvases para impressão; o X fechou três vezes sem alterar as dimensões da janela; versão exibida 2.6.20. Também foi testada a proteção para uma renderização antiga não limpar páginas mais recentes. O empacotamento Windows x64 foi gerado e inspecionado, mas o executável Windows não foi executado neste Linux; impressão física e compilação do Inno Setup devem ser conferidas em Windows.
+Smoke tests da 2.6.21 em Electron/Xvfb: Movimentar registrou entrada, saída e ajuste, bloqueou saída acima do saldo e salvou com Enter; um PDF com conteúdo foi exibido em canvas de 984 px dentro de um painel de 1134 px, sem o rótulo removido; o PDF multipágina exibiu duas páginas e não houve erros de renderização. O pacote Windows x64 e o `app.asar` são exercitados neste ambiente Linux; executar o `.exe` em Windows físico, validar impressão real e compilar o Inno Setup ainda exigem Windows.
 
 Não há suíte automatizada de testes integrada ao `package.json` no momento.
 

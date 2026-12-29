@@ -34,8 +34,18 @@ export async function renderPreview(blob, container, isCurrent = () => true) {
       if (!isCurrent()) return;
       const page = await doc.getPage(pageNumber);
       const base = page.getViewport({ scale: 1 });
-      const availableWidth = Math.max(280, container.clientWidth - 32);
-      const scale = Math.min(1.35, availableWidth / base.width);
+      // The dialog can report zero width for the first frame after opening; wait for layout
+      // instead of rendering a tiny page that looks blank inside the full-size viewer.
+      let availableWidth = 0;
+      for (let attempt = 0; attempt < 6 && availableWidth < 160; attempt += 1) {
+        await new Promise(resolve => requestAnimationFrame(resolve));
+        if (!isCurrent()) return;
+        const rect = container.getBoundingClientRect();
+        const styles = getComputedStyle(container);
+        availableWidth = Math.floor(rect.width - parseFloat(styles.paddingLeft || 0) - parseFloat(styles.paddingRight || 0) - 2);
+      }
+      if (availableWidth < 160) availableWidth = Math.floor(window.innerWidth * 0.86);
+      const scale = Math.min(1.65, availableWidth / base.width);
       const viewport = page.getViewport({ scale });
       const ratio = Math.min(window.devicePixelRatio || 1, 1.5);
       const { canvas, context } = createCanvas(viewport, ratio);

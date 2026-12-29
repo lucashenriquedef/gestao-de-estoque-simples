@@ -1,5 +1,12 @@
 # Histórico de alterações
 
+## 2.6.21
+
+- Botão Movimentar do Estoque substituído por um diálogo próprio, com entrada, saída e ajuste de saldo, validação de quantidade e histórico da movimentação.
+- Preview de notas fiscais reorganizado em janela maior, com dimensionamento após a abertura para evitar páginas renderizadas pequenas e com aparência quase vazia.
+- Removido o rótulo “Pré-visualização do documento” acima do arquivo.
+- Atualização da versão exibida e dos metadados de distribuição.
+
 ## 2.6.20
 
 - Pré-visualização de PDFs reimplementada com PDF.js local, renderização multipágina em canvas e impressão pelo fluxo nativo do aplicativo; não depende de CDN nem do visualizador PDF embutido do Electron.
