@@ -2,7 +2,7 @@
   <img src="icon-256px.png" alt="Logotipo do Gestão de Estoque Simples" width="112">
   <h1>Gestão de Estoque Simples</h1>
   <p>Controle local de estoque, vendas, caixa e financeiro para Windows.</p>
-  <p><strong>Versão atual do código: 2.6.18</strong></p>
+  <p><strong>Versão atual do código: 2.6.19</strong></p>
   <p><a href="https://github.com/lucashenriquedef/gestao-de-estoque-simples">Repositório oficial no GitHub</a></p>
   <p>Projeto criado por <strong>Lucas Henrique de Freitas Frota</strong></p>
 </div>
@@ -53,10 +53,10 @@ Também é possível usar `GERAR-EXE-WINDOWS.bat` no Windows. O ZIP portátil n�
 ## Gerar o instalador
 
 1. Gere primeiro a pasta `dist/win-unpacked` com o comando acima.
-2. Abra `Instalador-Gestao-de-Estoque-Simples-2.6.18.iss` no Inno Setup.
+2. Abra `Instalador-Gestao-de-Estoque-Simples-2.6.19.iss` no Inno Setup.
 3. Compile o script no Inno Setup para obter o instalador.
 
-O script Inno Setup 2.6.18 é fornecido como fonte e precisa ser compilado no Windows com o Inno Setup instalado.
+O script Inno Setup 2.6.19 é fornecido como fonte e precisa ser compilado no Windows com o Inno Setup instalado.
 
 ## Estrutura principal
 
@@ -84,7 +84,7 @@ O código inclui o endereço de contato de suporte exibido pela própria aplica�
 
 ## Testes e validação
 
-A versão 2.6.18 foi compilada para Windows x64 e verificada no ambiente de desenvolvimento com testes de interface, do menu recolhível, dos controles de janela, das animações e da pré-visualização de documentos. A compilação do script Inno Setup e a execução em um computador Windows físico devem ser validadas pelo responsável antes de uma distribuição ampla.
+A versão 2.6.19 foi compilada para Windows x64 e verificada no ambiente de desenvolvimento. Os smoke tests cobriram o recolhimento completo da marca da loja, estabilidade da barra lateral, fechamento repetido do preview sem mudança nas dimensões da janela e sincronização da cor nativa do tema. A animação de janela deve ser confirmada em Windows físico, pois o ambiente de testes Linux/Xvfb não fornece um gerenciador de janelas Windows; o script Inno Setup também deve ser compilado no Windows.
 
 Não há suíte automatizada de testes integrada ao `package.json` no momento.
 

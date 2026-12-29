@@ -116,6 +116,7 @@ async function readProtectedBuffer(filePath) {
   return Buffer.from(encoded, 'base64');
 }
 ipcMain.handle('window:minimize', event => { assertPrimary(event); if (!mainWindow || mainWindow.isDestroyed()) return false; mainWindow.minimize(); return true; });
+ipcMain.handle('window:set-background-color', (event, color) => { assertPrimary(event); if (!mainWindow || mainWindow.isDestroyed()) return false; if (typeof color !== 'string' || !/^#[0-9a-f]{6}$/i.test(color)) return false; mainWindow.setBackgroundColor(color); return true; });
 ipcMain.handle('window:toggle-maximize', async event => {
   assertPrimary(event);
   const win = mainWindow;

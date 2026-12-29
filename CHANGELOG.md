@@ -1,5 +1,11 @@
 # Histórico de alterações
 
+## 2.6.19
+
+- Recolhimento do menu agora oculta por completo o nome da loja, sem deixá-lo cortado.
+- Fechamento imediato e previsível do X na pré-visualização de notas fiscais, sem animação de escala.
+- Sincronização da cor nativa da janela com o tema para reduzir flashes brancos ao minimizar e maximizar.
+
 ## 2.6.18
 
 - Remoção do monograma G decorativo da navegação e da tela de boas-vindas.

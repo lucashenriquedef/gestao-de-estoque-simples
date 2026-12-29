@@ -15,6 +15,7 @@ contextBridge.exposeInMainWorld('vitrine', Object.freeze({
   stageOnboardingBackup: () => ipcRenderer.invoke('backup:stage-onboarding'),
   clearStagedBackup: () => ipcRenderer.invoke('backup:clear-staged'),
   minimizeWindow: () => ipcRenderer.invoke('window:minimize'),
+  setWindowBackgroundColor: color => ipcRenderer.invoke('window:set-background-color', color),
   toggleMaximize: () => ipcRenderer.invoke('window:toggle-maximize'),
   closeWindow: () => ipcRenderer.invoke('window:close'),
   onWindowState: callback => {
