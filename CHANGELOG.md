@@ -1,5 +1,13 @@
 # Histórico de alterações
 
+## 2.6.18
+
+- Remoção do monograma G decorativo da navegação e da tela de boas-vindas.
+- Indicador visual do estado do caixa movido para o cabeçalho, ao lado da pesquisa.
+- Estabilização do menu recolhível e dos controles de maximizar/restaurar.
+- Animações consistentes e carregamento visível para diálogos e pré-visualização de documentos.
+- Atualização da versão exibida no aplicativo e nos metadados do pacote.
+
 ## 2.6.17
 
 - Inclusão de créditos e aviso de direitos autorais de Lucas Henrique de Freitas Frota.

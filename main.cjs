@@ -23,7 +23,7 @@ let saveQueue = Promise.resolve();
 let pendingSaves = 0;
 let waitingToQuit = false;
 let mainWindow = null;
-let customMaximized = false;
+let maximizeToggleInFlight = false;
 const resettingContents = new Set();
 const validId = value => /^[a-zA-Z0-9_-]{1,120}$/.test(String(value || ''));
 const maxDocumentBytes = 50 * 1024 * 1024;
@@ -115,9 +115,36 @@ async function readProtectedBuffer(filePath) {
   const encoded = plain.startsWith(protectedBufferPrefix) ? plain.slice(protectedBufferPrefix.length) : plain;
   return Buffer.from(encoded, 'base64');
 }
-ipcMain.handle('window:minimize', event => { assertPrimary(event); mainWindow.minimize(); return true; });
-ipcMain.handle('window:toggle-maximize', event => { assertPrimary(event); if (mainWindow.isMaximized() || customMaximized) { mainWindow.unmaximize(); customMaximized = false; return false; } customMaximized = true; mainWindow.maximize(); return true; });
-ipcMain.handle('window:close', event => { assertPrimary(event); mainWindow.close(); return true; });
+ipcMain.handle('window:minimize', event => { assertPrimary(event); if (!mainWindow || mainWindow.isDestroyed()) return false; mainWindow.minimize(); return true; });
+ipcMain.handle('window:toggle-maximize', async event => {
+  assertPrimary(event);
+  const win = mainWindow;
+  if (!win || win.isDestroyed()) return false;
+  if (maximizeToggleInFlight) return win.isMaximized();
+  maximizeToggleInFlight = true;
+  try {
+    const shouldMaximize = !win.isMaximized();
+    await new Promise(resolve => {
+      const eventName = shouldMaximize ? 'maximize' : 'unmaximize';
+      let settled = false;
+      const finish = () => {
+        if (settled) return;
+        settled = true;
+        clearTimeout(timer);
+        win.removeListener(eventName, finish);
+        resolve();
+      };
+      const timer = setTimeout(finish, 500);
+      win.once(eventName, finish);
+      if (shouldMaximize) win.maximize(); else win.unmaximize();
+      if (win.isMaximized() === shouldMaximize) queueMicrotask(finish);
+    });
+    return !win.isDestroyed() && win.isMaximized();
+  } finally {
+    maximizeToggleInFlight = false;
+  }
+});
+ipcMain.handle('window:close', event => { assertPrimary(event); if (!mainWindow || mainWindow.isDestroyed()) return false; mainWindow.close(); return true; });
 
 ipcMain.handle('app:reset', async event => {
   assertPrimary(event);
@@ -534,9 +561,7 @@ function createWindow() {
   mainWindow = win;
   win.on('minimize', () => { if (!win.webContents.isDestroyed()) win.webContents.send('window:visibility', 'minimized'); });
   win.on('restore', () => { if (!win.webContents.isDestroyed()) win.webContents.send('window:visibility', 'restored'); });
-  win.on('maximize', () => { customMaximized = true; });
-  win.on('unmaximize', () => { customMaximized = false; });
-  win.on('closed', () => { customMaximized = false; if (mainWindow === win) mainWindow = null; });
+  win.on('closed', () => { if (mainWindow === win) mainWindow = null; });
   win.webContents.on('will-navigate', (event, url) => { if (url !== appDocumentUrl) event.preventDefault(); });
   win.webContents.on('will-redirect', (event, url) => { if (url !== appDocumentUrl) event.preventDefault(); });
   win.webContents.on('will-attach-webview', event => event.preventDefault());
