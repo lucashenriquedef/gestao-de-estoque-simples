@@ -2,7 +2,7 @@
   <img src="icon-256px.png" alt="Logotipo do Gestão de Estoque Simples" width="112">
   <h1>Gestão de Estoque Simples</h1>
   <p>Controle local de estoque, vendas, caixa e financeiro para Windows.</p>
-  <p><strong>Versão atual do código: 2.6.22</strong></p>
+  <p><strong>Versão atual do código: 2.6.23</strong></p>
   <p><a href="docs/manual-usuario-2.6.22.pdf">Baixar o manual completo em PDF</a></p>
   <p><a href="https://github.com/lucashenriquedef/gestao-de-estoque-simples">Repositório oficial no GitHub</a></p>
   <p>Projeto criado por <strong>Lucas Henrique de Freitas Frota</strong></p>
@@ -56,10 +56,10 @@ Também é possível usar `GERAR-EXE-WINDOWS.bat` no Windows. O ZIP portátil n�
 ## Gerar o instalador
 
 1. Gere primeiro a pasta `dist/win-unpacked` com o comando acima.
-2. Abra `Instalador-Gestao-de-Estoque-Simples-2.6.22.iss` no Inno Setup.
+2. Abra `Instalador-Gestao-de-Estoque-Simples-2.6.23.iss` no Inno Setup.
 3. Compile o script no Inno Setup para obter o instalador.
 
-O script Inno Setup 2.6.22 é fornecido como fonte e precisa ser compilado no Windows com o Inno Setup instalado.
+O script Inno Setup 2.6.23 é fornecido como fonte e precisa ser compilado no Windows com o Inno Setup instalado. Na desinstalação ele remove os perfis locais conhecidos do GES e o marcador de migração; feche o aplicativo antes de desinstalar.
 
 ## Estrutura principal
 
@@ -90,9 +90,9 @@ O código inclui o endereço de contato de suporte exibido pela própria aplica�
 
 ## Testes e validação
 
-Validação da 2.6.22 em Electron/Xvfb: a aplicação abriu sem erro de sintaxe; a Ajuda exibiu 34 tópicos e filtrou “impressão” para três resultados; a busca global encontrou o manual e a ação de abrir o tópico levou a Configurações > Ajuda, expandindo a resposta correspondente. O pacote Windows x64 foi gerado e o `app.asar` inclui `docs/manual-usuario-2.6.22.pdf`. A compilação Typst estrita, a verificação textual do PDF, `node --check` para `main.cjs` e `preload.cjs`, e `git diff --check` passaram. Executar o `.exe` em Windows físico, validar impressão em impressora real e compilar o Inno Setup ainda exigem Windows.
+Validação da 2.6.23 em perfil descartável do Electron: o diálogo só habilita a confirmação após digitar `APAGAR`; depois da ação, o estado persistido retornou vazio, não havia chaves em `localStorage`, e o app voltou à tela de boas-vindas. Também foi testado o fluxo de configuração do nome da loja, seguido pelo tutorial de cinco passos, com gravação do novo estado. `node --check` passou para `main.cjs` e `preload.cjs`, `git diff --check` passou e o pacote portátil Windows x64 foi gerado com sucesso.
 
-Não há suíte automatizada de testes integrada ao `package.json` no momento.
+A compilação do instalador NSIS foi tentada, mas este ambiente Linux não possui Wine (`spawn wine ENOENT`); a compilação/execução do Inno Setup e o teste real de instalação/desinstalação e remoção de pastas exigem Windows. Portanto, a limpeza do desinstalador foi validada por inspeção da configuração, mas não por execução no Windows. Não há suíte automatizada de testes integrada ao `package.json` no momento.
 
 ## Autoria e licença
 

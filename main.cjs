@@ -16,6 +16,7 @@ const userDataRoot = path.join(appDataRoot, 'GestaoEstoqueSimplesV26');
 const legacyDataRoot = path.join(appDataRoot, 'VitrineGestao');
 const migrationMarker = path.join(appDataRoot, 'GestaoEstoqueSimplesV26-migrated.flag');
 app.setPath('userData', userDataRoot);
+app.setPath('sessionData', userDataRoot);
 const dataFile = path.join(userDataRoot, 'store-data.json');
 const legacyAccountFile = path.join(userDataRoot, 'account.json');
 const docsDir = path.join(userDataRoot, 'documents');
@@ -151,13 +152,20 @@ ipcMain.handle('app:reset', async event => {
   assertPrimary(event);
   const contentsId = event.sender.id;
   pendingBackupImports.delete(contentsId);
+  if (resettingContents.has(contentsId)) throw new Error('A limpeza já está em andamento. Aguarde.');
   resettingContents.add(contentsId);
   try {
     await saveQueue;
+    await session.defaultSession.clearStorageData();
+    await session.defaultSession.clearCache();
     await fs.rm(legacyDataRoot, { recursive: true, force: true });
     await fs.rm(dataFile, { force: true });
     await fs.rm(legacyAccountFile, { force: true });
     await fs.rm(docsDir, { recursive: true, force: true });
+    for (const name of await fs.readdir(userDataRoot)) {
+      if (/^\.backup-(?:store|docs|old-store|old-docs)-/.test(name)) await fs.rm(path.join(userDataRoot, name), { recursive: true, force: true });
+    }
+    await fs.rm(migrationMarker, { force: true });
     await fs.writeFile(migrationMarker, 'reset-complete\n', 'utf8');
     return true;
   } finally { resettingContents.delete(contentsId); }

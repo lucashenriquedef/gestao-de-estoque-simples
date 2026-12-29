@@ -1,6 +1,6 @@
 {
   "name": "gestao-estoque-simples",
-  "version": "2.6.22",
+  "version": "2.6.23",
   "description": "Gestão local de loja: estoque, vendas, caixa, financeiro, documentos e impressos",
   "author": "Lucas Henrique de Freitas Frota",
   "copyright": "Copyright © 2026 Lucas Henrique de Freitas Frota",
@@ -54,7 +54,8 @@
       "runAfterFinish": true,
       "installerIcon": "assets/app.ico",
       "uninstallerIcon": "assets/app.ico",
-      "installerHeaderIcon": "assets/app.ico"
+      "installerHeaderIcon": "assets/app.ico",
+      "include": "nsis-uninstall-cleanup.nsh"
     },
     "extraResources": [
       {

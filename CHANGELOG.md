@@ -1,5 +1,11 @@
 # Histórico de alterações
 
+## 2.6.23
+
+- “Apagar todos os dados” ganhou confirmação visível e agora limpa registros, anexos, dados legados, armazenamento local do Chromium e cache; ao reiniciar, reapresenta as boas-vindas e a configuração inicial da loja.
+- Script Inno Setup e macro NSIS removem os perfis locais e o marcador de migração próprios do GES ao desinstalar, evitando que dados antigos reapareçam na instalação seguinte.
+- Atualização da versão exibida e dos metadados do pacote.
+
 ## 2.6.22
 
 - Exportação PDF dos comprovantes de venda ajustada para medir a altura do conteúdo renderizado e manter larguras de recibo térmico de 58 mm ou 80 mm; prévia interna preservada.
