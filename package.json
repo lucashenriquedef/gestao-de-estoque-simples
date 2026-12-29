@@ -1,6 +1,6 @@
 {
   "name": "gestao-estoque-simples",
-  "version": "2.6.21",
+  "version": "2.6.22",
   "description": "Gestão local de loja: estoque, vendas, caixa, financeiro, documentos e impressos",
   "author": "Lucas Henrique de Freitas Frota",
   "copyright": "Copyright © 2026 Lucas Henrique de Freitas Frota",
@@ -25,6 +25,7 @@
       "main.cjs",
       "preload.cjs",
       "package.json",
+      "docs/manual-usuario-2.6.22.pdf",
       "icon-24px.png",
       "pdf-preview.js",
       "pdf-preview-loader.js",

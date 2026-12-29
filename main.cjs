@@ -382,6 +382,29 @@ ipcMain.handle('print:current-document', event => {
   });
 });
 
+ipcMain.handle('manual:download', async event => {
+  requireAppAccess(event);
+  try {
+    const sourcePath = path.join(__dirname, 'docs', 'manual-usuario-2.6.22.pdf');
+    const stat = await fs.stat(sourcePath);
+    if (!stat.isFile() || stat.size < 1000 || stat.size > 50 * 1024 * 1024) throw new Error('O arquivo do manual está ausente ou tem tamanho inválido.');
+    const pdf = await fs.readFile(sourcePath);
+    if (pdf.subarray(0, 5).toString('ascii') !== '%PDF-') throw new Error('O manual incluído no aplicativo não é um PDF válido.');
+    const destination = await dialog.showSaveDialog(mainWindow, {
+      title: 'Salvar manual do Gestão de Estoque Simples',
+      defaultPath: 'Manual-Gestao-de-Estoque-Simples-2.6.22.pdf',
+      filters: [{ name: 'Documento PDF', extensions: ['pdf'] }]
+    });
+    requireAppAccess(event);
+    if (destination.canceled || !destination.filePath) return { ok: false, canceled: true };
+    await fs.writeFile(destination.filePath, pdf, { mode: 0o600, flag: 'w' });
+    return { ok: true, path: destination.filePath };
+  } catch (error) {
+    console.error('Falha ao salvar manual:', error);
+    return { ok: false, message: error.message || 'Não foi possível salvar o manual.' };
+  }
+});
+
 function escapeReceiptText(value) { return String(value ?? '').replace(/[&<>"']/g, ch => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[ch])); }
 function buildReceiptHtml(input, widthMm, template) {
   const money = amount => new Intl.NumberFormat('pt-BR', { style: 'currency', currency: 'BRL' }).format(Number(amount) || 0);
@@ -413,7 +436,6 @@ ipcMain.handle('receipt:export', async (event, payload = {}) => {
       discount: Math.max(0, Math.min(1e9, Number(payload.discount) || 0)), total: Math.max(0, Math.min(1e9, Number(payload.total) || 0)),
       received: Math.max(0, Math.min(1e9, Number(payload.received) || 0)), change: Math.max(0, Math.min(1e9, Number(payload.change) || 0)), cancelled: Boolean(payload.cancelled) };
     const widthMm = payload.template === 'compact' ? 58 : 80;
-    const estimatedHeightMm = Math.min(1200, Math.max(140, 110 + normalizedItems.reduce((sum, item) => sum + 12 + Math.ceil(item.name.length / 30) * 4, 0)));
     const html = buildReceiptHtml(receipt, widthMm, payload.template);
     const extension = payload.format;
     const safeSaleId = saleNumber.replace(/[^a-zA-Z0-9_-]/g, '_').slice(-48);
@@ -424,7 +446,8 @@ ipcMain.handle('receipt:export', async (event, payload = {}) => {
     try {
       await printWindow.loadURL(`data:text/html;charset=utf-8,${encodeURIComponent(html)}`);
       if (payload.format === 'pdf') {
-        const pageHeightMm = Math.max(140, Math.min(1200, estimatedHeightMm));
+        const contentHeightPx = await printWindow.webContents.executeJavaScript('Math.ceil(document.documentElement.scrollHeight)');
+        const pageHeightMm = Math.max(140, Math.min(1200, Math.ceil(contentHeightPx * 25.4 / 96)));
         const pdf = await printWindow.webContents.printToPDF({ printBackground: true, margins: { top: 0, bottom: 0, left: 0, right: 0 }, pageSize: { width: widthMm / 25.4, height: pageHeightMm / 25.4 } });
         await fs.writeFile(destination.filePath, pdf, { mode: 0o600 });
       } else {

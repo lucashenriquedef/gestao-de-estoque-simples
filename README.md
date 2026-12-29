@@ -2,7 +2,8 @@
   <img src="icon-256px.png" alt="Logotipo do Gestão de Estoque Simples" width="112">
   <h1>Gestão de Estoque Simples</h1>
   <p>Controle local de estoque, vendas, caixa e financeiro para Windows.</p>
-  <p><strong>Versão atual do código: 2.6.21</strong></p>
+  <p><strong>Versão atual do código: 2.6.22</strong></p>
+  <p><a href="docs/manual-usuario-2.6.22.pdf">Baixar o manual completo em PDF</a></p>
   <p><a href="https://github.com/lucashenriquedef/gestao-de-estoque-simples">Repositório oficial no GitHub</a></p>
   <p>Projeto criado por <strong>Lucas Henrique de Freitas Frota</strong></p>
 </div>
@@ -20,6 +21,8 @@ Este repositório contém o código-fonte, os recursos gráficos, os arquivos de
 - Painel geral, produtos, estoque, clientes e vendas.
 - Controle de caixa e ferramentas financeiras.
 - Armazenamento e visualização de documentos e notas fiscais.
+- Pesquisa global de páginas, funções, registros e tópicos da Ajuda.
+- Manual completo em PDF, disponível no app e neste repositório.
 - Relatórios e exportações disponíveis no aplicativo.
 - Tema claro/escuro e navegação lateral recolhível.
 - Dados mantidos no armazenamento local do computador.
@@ -53,10 +56,10 @@ Também é possível usar `GERAR-EXE-WINDOWS.bat` no Windows. O ZIP portátil n�
 ## Gerar o instalador
 
 1. Gere primeiro a pasta `dist/win-unpacked` com o comando acima.
-2. Abra `Instalador-Gestao-de-Estoque-Simples-2.6.21.iss` no Inno Setup.
+2. Abra `Instalador-Gestao-de-Estoque-Simples-2.6.22.iss` no Inno Setup.
 3. Compile o script no Inno Setup para obter o instalador.
 
-O script Inno Setup 2.6.21 é fornecido como fonte e precisa ser compilado no Windows com o Inno Setup instalado.
+O script Inno Setup 2.6.22 é fornecido como fonte e precisa ser compilado no Windows com o Inno Setup instalado.
 
 ## Estrutura principal
 
@@ -87,7 +90,7 @@ O código inclui o endereço de contato de suporte exibido pela própria aplica�
 
 ## Testes e validação
 
-Smoke tests da 2.6.21 em Electron/Xvfb: Movimentar registrou entrada, saída e ajuste, bloqueou saída acima do saldo e salvou com Enter; um PDF com conteúdo foi exibido em canvas de 984 px dentro de um painel de 1134 px, sem o rótulo removido; o PDF multipágina exibiu duas páginas e não houve erros de renderização. O pacote Windows x64 e o `app.asar` são exercitados neste ambiente Linux; executar o `.exe` em Windows físico, validar impressão real e compilar o Inno Setup ainda exigem Windows.
+Validação da 2.6.22 em Electron/Xvfb: a aplicação abriu sem erro de sintaxe; a Ajuda exibiu 34 tópicos e filtrou “impressão” para três resultados; a busca global encontrou o manual e a ação de abrir o tópico levou a Configurações > Ajuda, expandindo a resposta correspondente. O pacote Windows x64 foi gerado e o `app.asar` inclui `docs/manual-usuario-2.6.22.pdf`. A compilação Typst estrita, a verificação textual do PDF, `node --check` para `main.cjs` e `preload.cjs`, e `git diff --check` passaram. Executar o `.exe` em Windows físico, validar impressão em impressora real e compilar o Inno Setup ainda exigem Windows.
 
 Não há suíte automatizada de testes integrada ao `package.json` no momento.
 

@@ -9,6 +9,7 @@ contextBridge.exposeInMainWorld('vitrine', Object.freeze({
   deleteDocument: id => ipcRenderer.invoke('document:delete', id),
   exportBackup: () => ipcRenderer.invoke('backup:export'),
   exportSaleReceipt: payload => ipcRenderer.invoke('receipt:export', payload),
+  downloadManual: () => ipcRenderer.invoke('manual:download'),
   exportReport: payload => ipcRenderer.invoke('report:export', payload),
   printCurrentDocument: () => ipcRenderer.invoke('print:current-document'),
   importBackup: () => ipcRenderer.invoke('backup:import'),

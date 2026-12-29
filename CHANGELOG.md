@@ -1,5 +1,12 @@
 # Histórico de alterações
 
+## 2.6.22
+
+- Exportação PDF dos comprovantes de venda ajustada para medir a altura do conteúdo renderizado e manter larguras de recibo térmico de 58 mm ou 80 mm; prévia interna preservada.
+- Ajuda ampliada para 34 tópicos, com filtro próprio, e busca global capaz de localizar perguntas e abrir a resposta correspondente.
+- Manual completo em PDF incluído no aplicativo, com download por diálogo seguro, e publicado junto ao código-fonte.
+- Atualização da versão exibida, do pacote e do script-fonte do Inno Setup.
+
 ## 2.6.21
 
 - Botão Movimentar do Estoque substituído por um diálogo próprio, com entrada, saída e ajuste de saldo, validação de quantidade e histórico da movimentação.
