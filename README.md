@@ -2,7 +2,9 @@
   <img src="icon-256px.png" alt="Logotipo do Gestão de Estoque Simples" width="112">
   <h1>Gestão de Estoque Simples</h1>
   <p>Controle local de estoque, vendas, caixa e financeiro para Windows.</p>
-  <p><strong>Versão atual do código: 2.6.16</strong></p>
+  <p><strong>Versão atual do código: 2.6.17</strong></p>
+  <p><a href="https://github.com/lucashenriquedef/gestao-de-estoque-simples">Repositório oficial no GitHub</a></p>
+  <p>Projeto criado por <strong>Lucas Henrique de Freitas Frota</strong></p>
 </div>
 
 ---
@@ -51,10 +53,10 @@ Também é possível usar `GERAR-EXE-WINDOWS.bat` no Windows. O ZIP portátil n�
 ## Gerar o instalador
 
 1. Gere primeiro a pasta `dist/win-unpacked` com o comando acima.
-2. Abra `Instalador-Gestao-de-Estoque-Simples-2.6.16.iss` no Inno Setup.
+2. Abra `Instalador-Gestao-de-Estoque-Simples-2.6.17.iss` no Inno Setup.
 3. Compile o script no Inno Setup para obter o instalador.
 
-O script Inno Setup 2.6.16 é fornecido como fonte e precisa ser compilado no Windows com o Inno Setup instalado.
+O script Inno Setup 2.6.17 é fornecido como fonte e precisa ser compilado no Windows com o Inno Setup instalado.
 
 ## Estrutura principal
 
@@ -69,7 +71,9 @@ O script Inno Setup 2.6.16 é fornecido como fonte e precisa ser compilado no Wi
 ├── icon-*.png                 # Ícones em vários tamanhos
 ├── GERAR-*.bat                # Atalhos de build para Windows
 ├── Instalador-*.iss           # Scripts de instalação Inno Setup
-└── docs                         # Documentação complementar (quando aplicável)
+├── REFERENCIAS-FINANCEIRO.md  # Referências funcionais
+├── CHANGELOG.md               # Histórico de versões
+└── SECURITY.md                # Orientações para reporte de segurança
 ```
 
 ## Dados e privacidade
@@ -80,14 +84,16 @@ O código inclui o endereço de contato de suporte exibido pela própria aplica�
 
 ## Testes e validação
 
-A versão 2.6.16 foi compilada para Windows x64 e verificada no ambiente de desenvolvimento com testes de interface, salvamento, navegação, visualização de documentos, temas e atualização financeira. A compilação do script Inno Setup e a execução em um computador Windows físico devem ser validadas pelo responsável antes de uma distribuição ampla.
+A versão 2.6.17 foi compilada para Windows x64 e verificada no ambiente de desenvolvimento com testes de interface, da presença do link do GitHub, da regra que só permite esse destino externo e do layout responsivo. A compilação do script Inno Setup e a execução em um computador Windows físico devem ser validadas pelo responsável antes de uma distribuição ampla.
 
 Não há suíte automatizada de testes integrada ao `package.json` no momento.
+
+## Autoria e licença
+
+Projeto criado por **Lucas Henrique de Freitas Frota**. Copyright © 2026 Lucas Henrique de Freitas Frota.
+
+Este projeto está licenciado sob a licença MIT. As redistribuições devem manter o aviso de copyright e o texto da licença. Consulte o arquivo [LICENSE](LICENSE).
 
 ## Segurança
 
 Consulte [SECURITY.md](SECURITY.md) para orientações de reporte. Este aplicativo é local e não deve ser considerado um serviço multiusuário ou uma solução de segurança/contabilidade certificada.
-
-## Licença
-
-Nenhuma licença de código aberto foi incluída. A publicação pública deste repositório não concede automaticamente autorização para redistribuir, modificar ou comercializar o código. Consulte o responsável pelo projeto antes de reutilizá-lo.

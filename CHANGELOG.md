@@ -1,5 +1,12 @@
 # Histórico de alterações
 
+## 2.6.17
+
+- Inclusão de créditos e aviso de direitos autorais de Lucas Henrique de Freitas Frota.
+- Nova seção Código-fonte em Configurações, com informações da autoria, licença MIT e link para o GitHub.
+- Abertura externa permitida apenas para o repositório oficial do projeto.
+- Atualização da versão e dos metadados do aplicativo e do instalador.
+
 ## 2.6.16
 
 - Atualização do número de versão na aplicação e nos metadados do pacote.

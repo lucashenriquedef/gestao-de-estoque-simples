@@ -1,3 +1,4 @@
+// Copyright © 2026 Lucas Henrique de Freitas Frota. Licensed under MIT; see LICENSE.
 const { contextBridge, ipcRenderer } = require('electron');
 
 contextBridge.exposeInMainWorld('vitrine', Object.freeze({

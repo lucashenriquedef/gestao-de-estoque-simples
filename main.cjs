@@ -1,3 +1,4 @@
+// Copyright © 2026 Lucas Henrique de Freitas Frota. Licensed under MIT; see LICENSE.
 const { app, BrowserWindow, Menu, shell, ipcMain, dialog, session, safeStorage } = require('electron');
 const fs = require('node:fs/promises');
 const path = require('node:path');
@@ -5,6 +6,7 @@ const { pathToFileURL } = require('node:url');
 const crypto = require('node:crypto');
 const { Document, Packer, Paragraph, TextRun, Table, TableRow, TableCell, WidthType, HeadingLevel, ShadingType } = require('docx');
 const APP_NAME = 'Gestão de Estoque Simples';
+const projectRepositoryUrl = 'https://github.com/lucashenriquedef/gestao-de-estoque-simples';
 const protectedFilePrefix = 'GES-DPAPI-1:';
 const protectedBufferPrefix = 'GES-BUFFER-1:';
 const appDocumentPath = path.resolve(__dirname, 'index.html');
@@ -545,7 +547,10 @@ function createWindow() {
     win.webContents.focus();
   });
   win.loadFile(appDocumentPath);
-  win.webContents.setWindowOpenHandler(() => ({ action: 'deny' }));
+  win.webContents.setWindowOpenHandler(({ url }) => {
+    if (url === projectRepositoryUrl) void shell.openExternal(projectRepositoryUrl).catch(() => {});
+    return { action: 'deny' };
+  });
 }
 app.whenReady().then(async () => {
   await initializeStorage();

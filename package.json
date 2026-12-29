@@ -1,8 +1,10 @@
 {
   "name": "gestao-estoque-simples",
-  "version": "2.6.16",
+  "version": "2.6.17",
   "description": "Gestão local de loja: estoque, vendas, caixa, financeiro, documentos e impressos",
-  "author": "Gestão de Estoque Simples",
+  "author": "Lucas Henrique de Freitas Frota",
+  "copyright": "Copyright © 2026 Lucas Henrique de Freitas Frota",
+  "license": "MIT",
   "main": "main.cjs",
   "scripts": {
     "start": "electron .",
@@ -16,6 +18,7 @@
   "build": {
     "appId": "br.com.gestaodaloja.app",
     "productName": "Gestão de Estoque Simples",
+    "copyright": "Copyright © 2026 Lucas Henrique de Freitas Frota",
     "artifactName": "Gestao-de-Estoque-Simples-Windows-${arch}.${ext}",
     "files": [
       "index.html",
@@ -50,6 +53,14 @@
       {
         "from": "assets/app.ico",
         "to": "app.ico"
+      },
+      {
+        "from": "LICENSE",
+        "to": "LICENSE"
+      },
+      {
+        "from": "COPYRIGHT.md",
+        "to": "COPYRIGHT.md"
       }
     ]
   },
