@@ -1,6 +1,6 @@
 {
   "name": "gestao-estoque-simples",
-  "version": "2.6.19",
+  "version": "2.6.20",
   "description": "Gestão local de loja: estoque, vendas, caixa, financeiro, documentos e impressos",
   "author": "Lucas Henrique de Freitas Frota",
   "copyright": "Copyright © 2026 Lucas Henrique de Freitas Frota",
@@ -24,7 +24,13 @@
       "index.html",
       "main.cjs",
       "preload.cjs",
-      "package.json"
+      "package.json",
+      "icon-24px.png",
+      "pdf-preview.js",
+      "pdf-preview-loader.js",
+      "node_modules/pdfjs-dist/legacy/build/**/*",
+      "node_modules/pdfjs-dist/cmaps/**/*",
+      "node_modules/pdfjs-dist/standard_fonts/**/*"
     ],
     "directories": {
       "output": "dist"
@@ -61,6 +67,10 @@
       {
         "from": "COPYRIGHT.md",
         "to": "COPYRIGHT.md"
+      },
+      {
+        "from": "node_modules/pdfjs-dist/LICENSE",
+        "to": "licenses/PDF.js-LICENSE.txt"
       }
     ]
   },
@@ -68,6 +78,7 @@
     "minimatch": "11.0.1"
   },
   "dependencies": {
-    "docx": "^9.21.0"
+    "docx": "^9.21.0",
+    "pdfjs-dist": "4.10.38"
   }
 }

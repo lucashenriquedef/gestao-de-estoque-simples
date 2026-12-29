@@ -2,7 +2,7 @@
   <img src="icon-256px.png" alt="Logotipo do Gestão de Estoque Simples" width="112">
   <h1>Gestão de Estoque Simples</h1>
   <p>Controle local de estoque, vendas, caixa e financeiro para Windows.</p>
-  <p><strong>Versão atual do código: 2.6.19</strong></p>
+  <p><strong>Versão atual do código: 2.6.20</strong></p>
   <p><a href="https://github.com/lucashenriquedef/gestao-de-estoque-simples">Repositório oficial no GitHub</a></p>
   <p>Projeto criado por <strong>Lucas Henrique de Freitas Frota</strong></p>
 </div>
@@ -53,10 +53,10 @@ Também é possível usar `GERAR-EXE-WINDOWS.bat` no Windows. O ZIP portátil n�
 ## Gerar o instalador
 
 1. Gere primeiro a pasta `dist/win-unpacked` com o comando acima.
-2. Abra `Instalador-Gestao-de-Estoque-Simples-2.6.19.iss` no Inno Setup.
+2. Abra `Instalador-Gestao-de-Estoque-Simples-2.6.20.iss` no Inno Setup.
 3. Compile o script no Inno Setup para obter o instalador.
 
-O script Inno Setup 2.6.19 é fornecido como fonte e precisa ser compilado no Windows com o Inno Setup instalado.
+O script Inno Setup 2.6.20 é fornecido como fonte e precisa ser compilado no Windows com o Inno Setup instalado.
 
 ## Estrutura principal
 
@@ -65,6 +65,9 @@ O script Inno Setup 2.6.19 é fornecido como fonte e precisa ser compilado no Wi
 ├── index.html                 # Interface e lógica da aplicação
 ├── main.cjs                   # Processo principal do Electron
 ├── preload.cjs                # Ponte segura entre interface e processo principal
+├── pdf-preview.js             # Renderização local dos PDFs com PDF.js
+├── pdf-preview-loader.js      # Carregador da biblioteca de PDF
+├── THIRD-PARTY-LICENSES/      # Licenças de dependências de código aberto
 ├── package.json               # Dependências e comandos de build
 ├── package-lock.json          # Versões travadas das dependências
 ├── assets/                    # Ícone Windows do aplicativo
@@ -84,7 +87,7 @@ O código inclui o endereço de contato de suporte exibido pela própria aplica�
 
 ## Testes e validação
 
-A versão 2.6.19 foi compilada para Windows x64 e verificada no ambiente de desenvolvimento. Os smoke tests cobriram o recolhimento completo da marca da loja, estabilidade da barra lateral, fechamento repetido do preview sem mudança nas dimensões da janela e sincronização da cor nativa do tema. A animação de janela deve ser confirmada em Windows físico, pois o ambiente de testes Linux/Xvfb não fornece um gerenciador de janelas Windows; o script Inno Setup também deve ser compilado no Windows.
+Smoke tests executados em Electron 45.5.0/Xvfb, tanto no código quanto no `app.asar` gerado para Windows x64: Novo produto abriu o formulário; Imprimir estoque chamou o fluxo de impressão; CSV foi encaminhado como `estoque.csv`; logo e modo recolhido passaram; PNG 256×256 exibiu corretamente; PDF de duas páginas rendeu duas páginas e dois canvases para impressão; o X fechou três vezes sem alterar as dimensões da janela; versão exibida 2.6.20. Também foi testada a proteção para uma renderização antiga não limpar páginas mais recentes. O empacotamento Windows x64 foi gerado e inspecionado, mas o executável Windows não foi executado neste Linux; impressão física e compilação do Inno Setup devem ser conferidas em Windows.
 
 Não há suíte automatizada de testes integrada ao `package.json` no momento.
 
@@ -92,7 +95,7 @@ Não há suíte automatizada de testes integrada ao `package.json` no momento.
 
 Projeto criado por **Lucas Henrique de Freitas Frota**. Copyright © 2026 Lucas Henrique de Freitas Frota.
 
-Este projeto está licenciado sob a licença MIT. As redistribuições devem manter o aviso de copyright e o texto da licença. Consulte o arquivo [LICENSE](LICENSE).
+Este projeto está licenciado sob a licença MIT. As redistribuições devem manter o aviso de copyright e o texto da licença. Consulte o arquivo [LICENSE](LICENSE). O renderizador PDF usa [PDF.js](https://github.com/mozilla/pdf.js), distribuído localmente pelo pacote `pdfjs-dist` sob Apache-2.0; a licença também é fornecida em `THIRD-PARTY-LICENSES/PDF.js-LICENSE.txt` e empacotada com o aplicativo.
 
 ## Segurança
 

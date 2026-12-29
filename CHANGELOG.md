@@ -1,5 +1,13 @@
 # Histórico de alterações
 
+## 2.6.20
+
+- Pré-visualização de PDFs reimplementada com PDF.js local, renderização multipágina em canvas e impressão pelo fluxo nativo do aplicativo; não depende de CDN nem do visualizador PDF embutido do Electron.
+- Recolhimento da barra lateral com transição de largura/padding controlada, sem animar botões ou propriedades que causam tremor.
+- Logotipo original incluído junto a “Armazenamento local”; ao recolher no desktop, permanece somente o logotipo.
+- Atualização da versão visível para 2.6.20.
+- Mantidas as ações existentes de Estoque: Novo produto, Exportar CSV e Imprimir estoque.
+
 ## 2.6.19
 
 - Recolhimento do menu agora oculta por completo o nome da loja, sem deixá-lo cortado.
