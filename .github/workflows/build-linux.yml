@@ -1,0 +1,62 @@
+name: Build and publish Linux x64 packages
+
+on:
+  workflow_dispatch:
+    inputs:
+      release_tag:
+        description: GitHub Release existente que receberá AppImage, DEB e auxiliar de remoção
+        required: true
+        default: v2.6.23
+        type: string
+
+permissions:
+  contents: write
+
+jobs:
+  build-linux-x64:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+        with:
+          ref: main
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+
+      - name: Install locked dependencies
+        run: npm ci
+
+      - name: Build AppImage and DEB x64
+        run: npm run dist:linux
+
+      - name: Verify packages and scripts
+        shell: bash
+        run: |
+          set -euo pipefail
+          appimages=(dist/*.AppImage)
+          debs=(dist/*.deb)
+          [[ ${#appimages[@]} -eq 1 ]]
+          [[ ${#debs[@]} -eq 1 ]]
+          file "${appimages[0]}" "${debs[0]}"
+          dpkg-deb --info "${debs[0]}"
+          dpkg-deb --contents "${debs[0]}" >/dev/null
+          bash -n Desinstalar-GES-AppImage-Linux.sh
+          sh -n build/linux-deb-postrm.sh
+          sha256sum "${appimages[0]}" "${debs[0]}" Desinstalar-GES-AppImage-Linux.sh
+
+      - name: Upload assets to the selected GitHub Release
+        env:
+          GH_TOKEN: ${{ github.token }}
+          RELEASE_TAG: ${{ inputs.release_tag }}
+        run: |
+          set -euo pipefail
+          gh release view "$RELEASE_TAG" >/dev/null
+          gh release upload "$RELEASE_TAG" \
+            dist/*.AppImage \
+            dist/*.deb \
+            Desinstalar-GES-AppImage-Linux.sh \
+            --clobber

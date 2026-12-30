@@ -5,11 +5,15 @@
   "author": "Lucas Henrique de Freitas Frota",
   "copyright": "Copyright © 2026 Lucas Henrique de Freitas Frota",
   "license": "MIT",
+  "desktopName": "Gestao-Estoque-Simples",
   "main": "main.cjs",
   "scripts": {
     "start": "electron .",
     "dist:win": "electron-builder --win dir --x64",
-    "dist:win:installer": "electron-builder --win nsis --x64"
+    "dist:win:installer": "electron-builder --win nsis --x64",
+    "dist:linux": "electron-builder --linux AppImage deb --x64",
+    "dist:linux:appimage": "electron-builder --linux AppImage --x64",
+    "dist:linux:deb": "electron-builder --linux deb --x64"
   },
   "devDependencies": {
     "electron": "^45.5.0",
@@ -41,6 +45,33 @@
         "dir"
       ],
       "icon": "assets/app.ico"
+    },
+    "linux": {
+      "target": [
+        {
+          "target": "AppImage",
+          "arch": [
+            "x64"
+          ]
+        },
+        {
+          "target": "deb",
+          "arch": [
+            "x64"
+          ]
+        }
+      ],
+      "category": "Office",
+      "icon": "icon-256px.png",
+      "syncDesktopName": true,
+      "maintainer": "Lucas Henrique de Freitas Frota",
+      "synopsis": "Gestão local de estoque, vendas e caixa",
+      "description": "Aplicativo local para gestão de estoque, vendas, caixa, financeiro e documentos.",
+      "artifactName": "Gestao-de-Estoque-Simples-Linux-${arch}-${version}.${ext}"
+    },
+    "deb": {
+      "afterRemove": "build/linux-deb-postrm.sh",
+      "packageCategory": "utils"
     },
     "nsis": {
       "oneClick": false,

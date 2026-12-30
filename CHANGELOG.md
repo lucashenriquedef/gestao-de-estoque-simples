@@ -4,6 +4,7 @@
 
 - “Apagar todos os dados” ganhou confirmação visível e agora limpa registros, anexos, dados legados, armazenamento local do Chromium e cache; ao reiniciar, reapresenta as boas-vindas e a configuração inicial da loja.
 - Script Inno Setup e macro NSIS removem os perfis locais e o marcador de migração próprios do GES ao desinstalar, evitando que dados antigos reapareçam na instalação seguinte.
+- Distribuição Linux x64 em AppImage e DEB; o DEB limpa perfis GES ao remover, sem apagar dados durante atualização, e o AppImage acompanha um auxiliar de desinstalação confirmado pelo usuário.
 - Atualização da versão exibida e dos metadados do pacote.
 
 ## 2.6.22

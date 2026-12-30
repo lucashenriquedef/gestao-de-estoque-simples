@@ -72,7 +72,7 @@ function requireAppAccess(event) {
 
 async function protectLocalText(text) {
   // The released Windows build binds the encryption key to the signed-in Windows user via DPAPI.
-  // Non-Windows runs are development/test-only; the shipped build target is Windows x64.
+  // Linux builds keep files under a mode-0700 profile with mode-0600 files; this is access control, not encryption at rest.
   if (process.platform !== 'win32') return String(text);
   if (!await safeStorage.isAsyncEncryptionAvailable()) throw new Error('A criptografia do Windows não está disponível. Os dados locais não foram gravados.');
   const encrypted = await safeStorage.encryptStringAsync(String(text));
