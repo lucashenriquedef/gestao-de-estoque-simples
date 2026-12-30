@@ -11,9 +11,9 @@
     "start": "electron .",
     "dist:win": "electron-builder --win dir --x64",
     "dist:win:installer": "electron-builder --win nsis --x64",
-    "dist:linux": "electron-builder --linux AppImage deb --x64",
-    "dist:linux:appimage": "electron-builder --linux AppImage --x64",
-    "dist:linux:deb": "electron-builder --linux deb --x64"
+    "dist:linux": "electron-builder --linux AppImage deb --x64 --publish never",
+    "dist:linux:appimage": "electron-builder --linux AppImage --x64 --publish never",
+    "dist:linux:deb": "electron-builder --linux deb --x64 --publish never"
   },
   "devDependencies": {
     "electron": "^45.5.0",
